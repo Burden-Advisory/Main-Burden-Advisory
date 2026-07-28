@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./_ds/broadsheet-f304e108-5dd8-4a91-89e9-c04d0b2e39eb/styles.css">
+</helmet>
+
+<nav class="nav" style="max-width:1200px;margin:0 auto;">
+  <a class="nav-brand" href="Home.dc.html" style="text-decoration:none;">Burden Advisory</a>
+  <a href="Approach.dc.html">How It Works</a>
+  <a href="Who.dc.html">Who This Is For</a>
+  <a href="About.dc.html">About</a>
+  <a href="Insights.dc.html">Insights</a>
+  <a class="btn btn-primary" href="Contact.dc.html" aria-current="page">Book a Call</a>
+</nav>
+
+<main style="max-width:1200px;margin:0 auto;padding:0 var(--space-6) var(--space-8);">
+
+<section style="padding:var(--space-8) 0;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:start;">
+  <div style="max-width:560px;">
+    <span class="tag tag-outline">Get In Touch</span>
+    <h1 style="margin-top:var(--space-3);">A 30-minute call. No pitch deck, no pressure.</h1>
+    <p>Tell me a bit about your firm and where AI stands today. If it's a fit, we'll talk through what an Assess &amp; Govern engagement would look like for you. If it's not, I'll tell you that too.</p>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3);font-size:14px;margin-top:var(--space-4);">
+      <div><strong>What to expect:</strong> a reply within one business day to schedule.</div>
+      <div><strong>Who you'll talk to:</strong> Cameron, directly. No sales team.</div>
+      <div><strong>What we'll cover:</strong> your firm's current AI use, where the risk sits, and whether this is worth pursuing.</div>
+    </div>
+  </div>
+
+  <div>
+    <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+      <form style="display:flex;flex-direction:column;gap:var(--space-3);">
+        <div class="field">
+          <label>Full name</label>
+          <input class="input" type="text" placeholder="Jane Attorney" value="{{ name }}" onChange="{{ onNameChange }}"></input>
+        </div>
+        <div class="field">
+          <label>Firm name</label>
+          <input class="input" type="text" placeholder="Firm LLP" value="{{ firm }}" onChange="{{ onFirmChange }}"></input>
+        </div>
+        <div class="field">
+          <label>Work email</label>
+          <input class="input" type="email" placeholder="jane@firm.com" value="{{ email }}" onChange="{{ onEmailChange }}"></input>
+        </div>
+        <div class="field">
+          <label>What's going on at your firm with AI right now?</label>
+          <textarea class="input" rows="4" value="{{ message }}" onChange="{{ onMessageChange }}"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" onClick="{{ onSubmit }}">Request a Call</button>
+      </form>
+    </sc-if>
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <h3>Thanks &mdash; got it.</h3>
+      <p>I'll reply to {{ email }} within one business day to schedule a time.</p>
+    </sc-if>
+  </div>
+</section>
+
+</main>
+
+<footer style="max-width:1200px;margin:0 auto;padding:var(--space-8) var(--space-6) var(--space-6);">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-6);">
+    <div style="max-width:340px;">
+      <div class="nav-brand" style="margin-bottom:var(--space-2);">Burden Advisory</div>
+      <p class="text-muted" style="font-size:13px;">AI adoption and governance for law firms too small for a Chief AI Officer, too exposed to go without one.</p>
+    </div>
+    <div style="display:flex;gap:var(--space-8);flex-wrap:wrap;">
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);font-size:13px;">
+        <a href="Approach.dc.html">How It Works</a>
+        <a href="Who.dc.html">Who This Is For</a>
+        <a href="About.dc.html">About</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);font-size:13px;">
+        <a href="Insights.dc.html">Insights</a>
+        <a href="Checklist.dc.html">AI Readiness Checklist</a>
+        <a href="Contact.dc.html">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="text-muted" style="margin-top:var(--space-8);font-size:12px;">&copy; 2026 Burden Advisory &middot; Cameron Burden</div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { name: '', email: '', firm: '', message: '', submitted: false };
+  renderVals() {
+    return {
+      name: this.state.name,
+      email: this.state.email,
+      firm: this.state.firm,
+      message: this.state.message,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      onNameChange: (e) => this.setState({ name: e.target.value }),
+      onEmailChange: (e) => this.setState({ email: e.target.value }),
+      onFirmChange: (e) => this.setState({ firm: e.target.value }),
+      onMessageChange: (e) => this.setState({ message: e.target.value }),
+      onSubmit: (e) => { e.preventDefault(); if (this.state.email) this.setState({ submitted: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
