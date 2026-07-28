@@ -43,9 +43,24 @@ function buildPage(pageConfig) {
   console.log(`✓ Built: public/${pageConfig.path}`);
 }
 
+// Copy static CSS into public/ (EJS build has no other way to pick these up)
+function copyCss() {
+  const srcDir = 'src/css';
+  const outDir = 'public/css';
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.readdirSync(srcDir)
+    .filter(f => f.endsWith('.css'))
+    .forEach(f => {
+      fs.copyFileSync(path.join(srcDir, f), path.join(outDir, f));
+      console.log(`✓ Copied: public/css/${f}`);
+    });
+}
+
 // Build all pages
 function buildAll() {
   console.log('🔨 Building Burden Advisory...\n');
+
+  copyCss();
 
   PAGES.forEach(page => {
     try {
