@@ -1,0 +1,17 @@
+{
+  "name": "burden-advisory",
+  "version": "1.0.0",
+  "description": "AI adoption & governance consulting for law firms",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "deploy": "npm run build"
+  },
+  "keywords": ["ai", "governance", "law", "consulting"],
+  "author": "Cameron Burden",
+  "license": "MIT",
+  "devDependencies": {
+    "ejs": "^3.1.9",
+    "chokidar": "^3.5.3"
+  }
+}

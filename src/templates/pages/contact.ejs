@@ -1,0 +1,35 @@
+<section style="padding:var(--space-8) 0;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:start;">
+  <div style="max-width:560px;">
+    <span class="tag tag-outline">Get In Touch</span>
+    <h1 style="margin-top:var(--space-3);">A 30-minute call. No pitch deck, no pressure.</h1>
+    <p>Tell me a bit about your firm and where AI stands today. If it's a fit, we'll talk through what an Assess &amp; Govern engagement would look like for you. If it's not, I'll tell you that too.</p>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3);font-size:14px;margin-top:var(--space-4);">
+      <div><strong>What to expect:</strong> a reply within one business day to schedule.</div>
+      <div><strong>Who you'll talk to:</strong> Cameron, directly. No sales team.</div>
+      <div><strong>What we'll cover:</strong> your firm's current AI use, where the risk sits, and whether this is worth pursuing.</div>
+    </div>
+  </div>
+
+  <div>
+    <form id="contact-form" style="display:flex;flex-direction:column;gap:var(--space-3);">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input class="input" id="name" type="text" name="name" placeholder="Jane Attorney" required></input>
+      </div>
+      <div class="field">
+        <label for="firm">Firm name</label>
+        <input class="input" id="firm" type="text" name="firm" placeholder="Firm LLP" required></input>
+      </div>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input class="input" id="email" type="email" name="email" placeholder="jane@firm.com" required></input>
+      </div>
+      <div class="field">
+        <label for="message">What's going on at your firm with AI right now?</label>
+        <textarea class="input" id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Request a Call</button>
+      <p id="form-status" style="display:none;padding:var(--space-3);background:color-mix(in srgb, var(--color-accent) 15%, transparent);border-radius:var(--radius-md);text-align:center;"></p>
+    </form>
+  </div>
+</section>

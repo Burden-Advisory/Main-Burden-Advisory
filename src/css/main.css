@@ -1,0 +1,59 @@
+/* Burden Advisory — Main stylesheet */
+
+/* Import design system tokens and components */
+@import url('./design-system.css');
+
+/* Optimize Google Fonts: use swap strategy for faster first paint */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+  font-display: swap;
+}
+
+/* Responsive grid adjustments for mobile */
+@media (max-width: 768px) {
+  h1 { font-size: 32px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
+
+  /* Stack 3-column grids to 2-column on tablets, 1-column on mobile */
+  [style*="grid-template-columns:repeat(3"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Stack 2-column grids to 1-column on mobile */
+  [style*="grid-template-columns:repeat(2"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [style*="grid-template-columns:repeat(3"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Ensure buttons are full-width on small screens */
+  .btn-block, .btn {
+    min-height: 44px; /* Touch-target size */
+  }
+
+  /* Reduce padding on mobile */
+  main {
+    padding: 0 var(--space-4) !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  a {
+    text-decoration: none;
+    color: black;
+  }
+  nav, footer {
+    display: none;
+  }
+}

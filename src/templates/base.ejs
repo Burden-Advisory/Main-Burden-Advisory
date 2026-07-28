@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= meta.title %></title>
+  <meta name="description" content="<%= meta.description %>">
+  <meta name="author" content="<%= siteConfig.author %>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="<%= meta.canonical %>">
+  <% if (meta.ogImage) { %>
+  <meta property="og:image" content="<%= siteConfig.siteUrl %><%= meta.ogImage %>">
+  <meta property="og:image:alt" content="<%= meta.title %>">
+  <% } %>
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= meta.title %>">
+  <meta name="twitter:description" content="<%= meta.description %>">
+  <% if (meta.ogImage) { %>
+  <meta name="twitter:image" content="<%= siteConfig.siteUrl %><%= meta.ogImage %>">
+  <% } %>
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="<%= meta.canonical %>">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><rect width='200' height='140' fill='%23f3f2f2'/><text x='20' y='70' font-family='Georgia,serif' font-size='20' fill='%23201e1d'>BA</text></svg>">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<%- include('./components/nav.ejs', { activePage: currentPage }) %>
+
+<main style="max-width:1200px;margin:0 auto;padding:0 var(--space-6) var(--space-8);">
+  <%- body %>
+</main>
+
+<%- include('./components/footer.ejs') %>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>
