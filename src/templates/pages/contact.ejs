@@ -2,7 +2,7 @@
   <div style="max-width:560px;">
     <span class="tag tag-outline">Get In Touch</span>
     <h1 style="margin-top:var(--space-3);">A 30-minute call. No pitch deck, no pressure.</h1>
-    <p>Tell me a bit about your firm and where AI stands today. If it's a fit, we'll talk through what an Assess &amp; Govern engagement would look like for you. If it's not, I'll tell you that too.</p>
+    <p>Tell me a bit about your organization and what you're trying to sort out &mdash; AI policy, a broken workflow, or the systems underneath both. If it's a fit, we'll talk through what an engagement would look like. If it's not, I'll tell you that too.</p>
     <div style="display:flex;flex-direction:column;gap:var(--space-3);font-size:14px;margin-top:var(--space-4);">
       <div><strong>What to expect:</strong> a reply within one business day to schedule.</div>
       <div><strong>Who you'll talk to:</strong> Cameron, directly. No sales team.</div>
@@ -17,7 +17,7 @@
         <input class="input" id="name" type="text" name="name" placeholder="Jane Attorney" required></input>
       </div>
       <div class="field">
-        <label for="firm">Firm name</label>
+        <label for="firm">Firm or company name</label>
         <input class="input" id="firm" type="text" name="firm" placeholder="Firm LLP" required></input>
       </div>
       <div class="field">
@@ -25,7 +25,17 @@
         <input class="input" id="email" type="email" name="email" placeholder="jane@firm.com" required></input>
       </div>
       <div class="field">
-        <label for="message">What's going on at your firm with AI right now?</label>
+        <label for="interest">What do you need help with?</label>
+        <select class="input" id="interest" name="interest" required>
+          <option value="">Select one&hellip;</option>
+          <option value="governance">AI governance &amp; adoption</option>
+          <option value="automation">Automation &amp; workflow design</option>
+          <option value="systems">Systems &amp; digital presence (M365, SharePoint, website)</option>
+          <option value="unsure">Not sure yet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">What's going on right now?</label>
         <textarea class="input" id="message" name="message" rows="4" required></textarea>
       </div>
       <button type="submit" class="btn btn-primary btn-block">Request a Call</button>

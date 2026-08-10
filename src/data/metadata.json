@@ -1,16 +1,22 @@
 {
   "siteTitle": "Burden Advisory",
-  "siteDescription": "AI adoption and governance for law firms too small for a Chief AI Officer, too exposed to go without one.",
+  "siteDescription": "AI governance, automation, and technology consulting for mid-size law firms and small professional practices.",
   "siteUrl": "https://burdenadvisory.com",
   "author": "Cameron Burden",
   "year": 2026,
   "pages": {
     "home": {
-      "title": "AI Governance for Law Firms | Burden Advisory",
-      "description": "Help mid-size law firms adopt AI safely. Governance, training, oversight—without the Chief AI Officer budget.",
+      "title": "AI Governance & Technology Consulting for Law Firms | Burden Advisory",
+      "description": "Help mid-size law firms adopt AI safely, automate workflows, and fix the technology underneath—without the Chief AI Officer budget.",
       "path": "index.html",
       "ogImage": "/assets/images/og-home.jpg",
       "canonical": "https://burdenadvisory.com/"
+    },
+    "services": {
+      "title": "Services: AI Governance, Automation & Technology | Burden Advisory",
+      "description": "Three service lines for firms without an IT strategy function: AI governance and adoption, automation and workflow design, systems and digital presence.",
+      "path": "services.html",
+      "canonical": "https://burdenadvisory.com/services.html"
     },
     "about": {
       "title": "About Cameron Burden | Burden Advisory",
