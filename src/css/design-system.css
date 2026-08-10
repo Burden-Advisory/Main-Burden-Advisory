@@ -1,53 +1,65 @@
-/* Burden Advisory — design-system tokens and component classes. Trust &
-   Authority: navy carries structure and credibility (nav, links, focus,
-   stat numbers); gold is reserved for the one thing we want acted on
-   (the primary CTA) so it never gets diluted by overuse. */
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap');
+/* Burden Advisory — design-system tokens and component classes.
+   Palette is derived directly from the logo sheet: brand navy #1B2A4A
+   carries structure, credibility, and body text; the cream and stone
+   neutrals are the logo's own warm greys (a cool blue-grey ground made
+   the cream mark read as yellowed). Gold appears nowhere in the logo —
+   it is kept purely as a functional CTA colour so the one thing we want
+   acted on has an emphasis colour the brand navy can't provide.
+   All text/background pairs verified >= WCAG AA 4.5:1. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap');
 
 :root {
-  --color-bg: #f8fafc;
-  --color-surface: #eef1f5;
-  --color-text: #0f172a;
-  /* 65% mix is the floor that keeps muted text at >=4.5:1 on both
-     --color-bg and --color-surface — 55% (a common default) falls short. */
-  --color-text-muted: color-mix(in srgb, var(--color-text) 65%, transparent);
-  --color-accent: #1e4b7a;
-  --color-accent-2: #ca8a04;
-  --color-divider: color-mix(in srgb, var(--color-text) 18%, transparent);
+  --color-bg: #fbfaf7;      /* warm off-white — logo sheet ground */
+  --color-surface: #f4f1eb; /* logo cream */
+  --color-text: #1b2a4a;    /* brand navy — 13.6:1 on bg */
+  /* Explicit warm stone rather than a mix of navy: a tinted navy reads
+     as "faded link", and the logo's own secondary grey (#8A8478) only
+     reaches 3.6:1, which fails AA for body copy. */
+  --color-text-muted: #6e6858; /* 5.3:1 on bg, 4.9:1 on surface */
+  --color-accent: #2a5c94; /* interactive navy — see note below */
+  --color-accent-2: #be8b14;
+  --color-divider: #e4e0d6;
 
-  --color-neutral-100: #f8fafc;
-  --color-neutral-200: #eef1f5;
-  --color-neutral-300: #dde3ea;
-  --color-neutral-400: #c1c9d4;
-  --color-neutral-500: #9aa5b3;
-  --color-neutral-600: #717c8c;
-  --color-neutral-700: #4f5867;
-  --color-neutral-800: #2f3644;
-  --color-neutral-900: #171d29;
+  --color-neutral-100: #fbfaf7;
+  --color-neutral-200: #f4f1eb;
+  --color-neutral-300: #e4e0d6;
+  --color-neutral-400: #cfc9ba;
+  --color-neutral-500: #a9a294;
+  --color-neutral-600: #857e70;
+  --color-neutral-700: #6e6858;
+  --color-neutral-800: #4a4539;
+  --color-neutral-900: #2c2921;
 
-  --color-accent-100: #eaf2fb;
-  --color-accent-200: #d0e3f5;
-  --color-accent-300: #9fc5e8;
-  --color-accent-400: #649fd6;
-  --color-accent-500: #3b79bd;
-  --color-accent-600: #245c9b;
-  --color-accent-700: #1e4b7a;
-  --color-accent-800: #153860;
-  --color-accent-900: #0f2a47;
+  /* Interactive navy sits deliberately LIGHTER than --color-text. Setting
+     the accent to the brand navy itself made links, card kickers, and the
+     display numerals identical to body copy — brand-accurate and unusable.
+     #2a5c94 is 6.6:1 on bg and a 2.1:1 step away from body text. */
+  --color-accent-100: #e9f0f8;
+  --color-accent-200: #cfdff0;
+  --color-accent-300: #a5c2df;
+  --color-accent-400: #6f9bc8;
+  --color-accent-500: #3f76ad;
+  --color-accent-600: #2a5c94;
+  --color-accent-700: #21496f;
+  --color-accent-800: #1b3a5a;
+  --color-accent-900: #14293f;
 
-  --color-accent-2-100: #fdf3da;
-  --color-accent-2-200: #fbe6ae;
-  --color-accent-2-300: #f5d076;
-  --color-accent-2-400: #e6b93f;
-  --color-accent-2-500: #ca8a04;
-  --color-accent-2-600: #ba7f04; /* hover — 5.2:1 with navy text */
-  --color-accent-2-700: #ae7703; /* active — 4.6:1, the floor we hold */
-  --color-accent-2-800: #603d02;
-  --color-accent-2-900: #402901;
+  /* Gold ramp LIGHTENS on hover/active. Counter-intuitive, but the
+     primary button carries a navy label: darkening the gold would drop
+     navy-on-gold below 4.5:1. Base 4.67, hover 5.37, active 6.14. */
+  --color-accent-2-100: #faf0d8;
+  --color-accent-2-200: #f2dfa9;
+  --color-accent-2-300: #e6c87a;
+  --color-accent-2-400: #d8ac3c;
+  --color-accent-2-500: #be8b14;
+  --color-accent-2-600: #c9971f;
+  --color-accent-2-700: #d4a32b;
+  --color-accent-2-800: #6b4e0b;
+  --color-accent-2-900: #453207;
 
-  --font-heading: "EB Garamond", Georgia, serif;
+  --font-heading: "Source Serif 4", Georgia, serif;
   --font-heading-weight: 600;
-  --font-body: "Lato", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 
   --space-1: 5px;
   --space-2: 10px;
@@ -281,3 +293,40 @@ a:has(> .card):hover .card, .card:hover.elev-sm, .card:hover.elev-md {
 }
 .dialog-body { font-size: 14px; opacity: 0.85; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* — brand lockup —
+   Mirrors the logo sheet: mark + wordmark + spaced caps tagline. The mark
+   inherits currentColor so the same markup works on light and dark grounds
+   (set color: var(--color-surface) on a navy panel). */
+.brand-lockup {
+  display: inline-flex; align-items: center; gap: 11px;
+  text-decoration: none; color: var(--color-text);
+}
+/* `.nav a` (0,1,1) outranks a bare `.brand-lockup` (0,1,0) and would paint
+   the wordmark and mark in the muted stone. Match its specificity. */
+.nav a.brand-lockup, .nav a.brand-lockup:hover { color: var(--color-text); }
+.brand-lockup:hover { color: var(--color-text); }
+/* .nav-brand used to supply this; the lockup replaces it in the nav. */
+.nav > .brand-lockup { margin-right: auto; }
+.brand-mark { width: 25px; height: 33px; flex: none; }
+.brand-name {
+  display: block;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 21px; line-height: 1.05; letter-spacing: -0.005em;
+}
+.brand-tagline {
+  display: block; margin-top: 3px;
+  font-family: var(--font-body); font-size: 9px; font-weight: 400;
+  letter-spacing: 0.17em; text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.brand-lockup--lg .brand-mark { width: 34px; height: 45px; }
+.brand-lockup--lg .brand-name { font-size: 27px; }
+.brand-lockup--lg .brand-tagline { font-size: 10px; letter-spacing: 0.14em; }
+/* On a navy ground the tagline needs a lighter grey than the stone muted. */
+.brand-lockup--onDark { color: var(--color-surface); }
+.brand-lockup--onDark .brand-tagline { color: color-mix(in srgb, var(--color-surface) 72%, transparent); }
+
+@media (max-width: 520px) {
+  .brand-tagline { display: none; }
+}

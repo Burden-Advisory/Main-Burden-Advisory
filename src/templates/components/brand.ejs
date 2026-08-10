@@ -1,0 +1,22 @@
+<%
+  /* params: tagline (string|false), size ('sm'|'lg'), onDark (bool), href (string|false) */
+  var _tagline = (typeof tagline === 'undefined') ? 'Counsel for the AI Transition' : tagline;
+  var _size    = (typeof size === 'undefined') ? 'sm' : size;
+  var _onDark  = (typeof onDark === 'undefined') ? false : onDark;
+  var _href    = (typeof href === 'undefined') ? '/index.html' : href;
+  var _cls     = 'brand-lockup'
+                 + (_size === 'lg' ? ' brand-lockup--lg' : '')
+                 + (_onDark ? ' brand-lockup--onDark' : '');
+  var _tag     = _href ? 'a' : 'span';
+%><<%= _tag %> class="<%= _cls %>"<% if (_href) { %> href="<%= _href %>"<% } %>>
+  <svg class="brand-mark" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <g stroke="currentColor" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18.5 3.8 H45.5 L60.2 80.2 H3.8 Z"/>
+      <path d="M17.9 68.2 L32 47.5 L46.1 68.2"/>
+    </g>
+  </svg>
+  <span>
+    <span class="brand-name">Burden Advisory</span>
+    <% if (_tagline) { %><span class="brand-tagline"><%= _tagline %></span><% } %>
+  </span>
+</<%= _tag %>>

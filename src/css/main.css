@@ -27,7 +27,7 @@
      this width — no hamburger menu exists, so drop them and keep the
      brand + primary CTA reachable; other pages are still one tap away
      via the footer. */
-  .nav > a:not(.nav-brand):not(.btn) {
+  .nav > a:not(.nav-brand):not(.brand-lockup):not(.btn) {
     display: none;
   }
 }
