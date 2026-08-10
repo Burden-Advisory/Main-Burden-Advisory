@@ -151,17 +151,17 @@ figcaption { font-size: 11px; margin-top: var(--space-1); color: var(--color-tex
   padding: var(--space-2) calc(var(--space-3) * 1.2);
   min-height: 44px; /* touch-target minimum */
   border-radius: var(--radius-md);
-  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-fast);
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-base);
 }
 .btn svg { display: block; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn:active { transform: translateY(1px); }
 /* Gold is the CTA color — used only here, so it stays meaningful. */
-.btn-primary { background: var(--color-accent-2); color: var(--color-text); }
-.btn-primary:hover { background: var(--color-accent-2-600); }
-.btn-primary:active { background: var(--color-accent-2-700); }
+.btn-primary { background: var(--color-accent-2); color: var(--color-text); box-shadow: 0 2px 4px color-mix(in srgb, var(--color-text) 8%, transparent); }
+.btn-primary:hover { background: var(--color-accent-2-600); transform: translateY(-1px); box-shadow: 0 4px 12px color-mix(in srgb, var(--color-accent-2) 30%, transparent); }
+.btn-primary:active { background: var(--color-accent-2-700); box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 8%, transparent); }
 .btn-secondary { border-color: var(--color-divider); }
-.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); border-color: var(--color-accent); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); border-color: var(--color-accent); box-shadow: 0 2px 8px color-mix(in srgb, var(--color-text) 10%, transparent); }
 .btn-secondary:active { background: color-mix(in srgb, var(--color-text) 12%, transparent); }
 .btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
 .btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
@@ -179,11 +179,11 @@ figcaption { font-size: 11px; margin-top: var(--space-1); color: var(--color-tex
   font-size: 15px; color: var(--color-text); caret-color: var(--color-accent);
   background: var(--color-bg);
   border: 1px solid var(--color-divider); border-radius: var(--radius-md);
-  transition: border-color var(--transition-base);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 .input::placeholder { color: var(--color-text-muted); opacity: 1; }
 .input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
-.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+.input:focus-visible { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 15%, transparent); outline-offset: 0; }
 textarea.input { min-height: 100px; resize: vertical; }
 .radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
 .radio input, .seg-opt input {
@@ -220,8 +220,9 @@ textarea.input { min-height: 100px; resize: vertical; }
   transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
 }
 a:has(> .card):hover .card, .card:hover.elev-sm, .card:hover.elev-md {
-  transform: translateY(-2px); border-color: var(--color-accent-300);
+  transform: translateY(-2px); border-color: var(--color-accent-300); box-shadow: var(--shadow-md);
 }
+a:has(> .card):hover .card { box-shadow: var(--shadow-lg); }
 .card-kicker { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
 .card-title {
   font-family: var(--font-heading); font-weight: var(--font-heading-weight);
