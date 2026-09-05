@@ -216,7 +216,7 @@ index c6bf40f..641a6ac 100644
 @@ -9,7 +9,7 @@
  <section style="padding:var(--space-8) 0 var(--space-6);max-width:680px;">
    <span class="tag tag-outline">AI Governance for Law Firms</span>
-   <h1 style="margin-top:var(--space-3);">Your competitors are already adopting AI. You need someone making sure it doesn't blow up your privilege.</h1>
+   <h1 style="margin-top:var(--space-3);">Your competitors are already adopting AI. You need someone making sure it doesn't expose what should stay confidential.</h1>
 -  <p style="font-size:18px;max-width:560px;">Burden Advisory helps 20&ndash;150 attorney firms adopt AI tools deliberately &mdash; with the governance, training, and oversight that firms your size usually can't staff for.</p>
 +  <p style="font-size:18px;max-width:560px;">Burden Advisory helps 20&ndash;150 attorney firms adopt AI tools deliberately &mdash; with the governance, training, and oversight that firms your size usually can't staff for. And once that's handled, the workflows and systems underneath it.</p>
    <div style="display:flex;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap;">
