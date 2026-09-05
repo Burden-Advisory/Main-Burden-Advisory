@@ -1,58 +1,34 @@
 {
   "siteTitle": "Burden Advisory",
-  "siteDescription": "AI governance, automation, and technology consulting for mid-size law firms and small professional practices.",
+  "siteDescription": "Websites, Google visibility, and booking systems for owner-operated businesses in the Baltimore–Washington area.",
   "siteUrl": "https://burdenadvisory.com",
   "author": "Cameron Burden",
   "year": 2026,
   "pages": {
     "home": {
-      "title": "AI Governance & Technology Consulting for Law Firms | Burden Advisory",
-      "description": "Help mid-size law firms adopt AI safely, automate workflows, and fix the technology underneath—without the Chief AI Officer budget.",
+      "title": "Websites & Online Booking for Local Businesses | Columbia MD, Baltimore-Washington | Burden Advisory",
+      "description": "Get found on Google, let customers book online, stop thinking about it. Fixed-fee website builds for barbershops, restaurants, trades, and home services in Howard County.",
       "path": "index.html",
       "ogImage": "/assets/images/og-home.jpg",
       "canonical": "https://burdenadvisory.com/"
     },
     "services": {
-      "title": "Services: AI Governance, Automation & Technology | Burden Advisory",
-      "description": "Three service lines for firms without an IT strategy function: AI governance and adoption, automation and workflow design, systems and digital presence.",
+      "title": "Services: Website Design & Ongoing Care | Burden Advisory",
+      "description": "Two service lines. Build your site once, keep it running. Websites, Google Business Profile, booking forms. Then hosting, updates, and monitoring month to month.",
       "path": "services.html",
       "canonical": "https://burdenadvisory.com/services.html"
     },
     "about": {
       "title": "About Cameron Burden | Burden Advisory",
-      "description": "7 years in AmLaw legal tech. Now helping mid-size firms adopt AI without betting the firm on it.",
+      "description": "Seven years implementing technology for professional firms. Now helping owner-operated businesses get found and get booked.",
       "path": "about.html",
       "canonical": "https://burdenadvisory.com/about.html"
     },
-    "approach": {
-      "title": "How AI Adoption Works | Burden Advisory",
-      "description": "A structured path from exposure to adoption—Assess, Govern, Adopt, Sustain. Not an open-ended retainer.",
-      "path": "approach.html",
-      "canonical": "https://burdenadvisory.com/approach.html"
-    },
-    "who": {
-      "title": "Who We Work With | Burden Advisory",
-      "description": "Built for mid-size firms (20–150 attorneys) that are too big to ignore AI, too small to staff for it.",
-      "path": "who.html",
-      "canonical": "https://burdenadvisory.com/who.html"
-    },
-    "checklist": {
-      "title": "Free AI Readiness Checklist for Law Firms",
-      "description": "Self-assess your firm's AI exposure in 15 minutes. Confidentiality, policy, training gaps—no sales call.",
-      "path": "checklist.html",
-      "canonical": "https://burdenadvisory.com/checklist.html"
-    },
     "contact": {
-      "title": "Book a Discovery Call | Burden Advisory",
-      "description": "A 30-minute call. No pitch deck, no pressure. Tell us about your firm and where AI stands.",
+      "title": "Get In Touch | Burden Advisory",
+      "description": "Tell us what you're looking for. Quick call, no pressure, no sales pitch.",
       "path": "contact.html",
       "canonical": "https://burdenadvisory.com/contact.html"
-    },
-    "insights": {
-      "title": "Insights: AI Governance for Law Firms",
-      "description": "Practical writing on AI governance, ethics, and adoption—no hype, no vendor pitches.",
-      "path": "insights.html",
-      "canonical": "https://burdenadvisory.com/insights.html"
     }
   }
 }
