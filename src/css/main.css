@@ -3,6 +3,54 @@
 /* Import design system tokens and components */
 @import url('./design-system.css');
 
+/* Focus states for accessibility */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-accent-600);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent-600);
+  outline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Form success message */
+.form-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Tablet layout (768px-860px) - show nav links */
+@media (min-width: 768px) and (max-width: 860px) {
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .nav > a {
+    font-size: 14px;
+  }
+
+  .nav > .btn {
+    margin-left: auto;
+  }
+}
+
 /* Responsive grid adjustments for mobile */
 @media (max-width: 860px) {
   h1 { font-size: 32px; }
@@ -22,20 +70,60 @@
     width: 100% !important;
     max-width: 320px;
   }
+}
 
-  /* Secondary nav links wrap into a multi-line stack below the brand at
-     this width — no hamburger menu exists, so drop them and keep the
-     brand + primary CTA reachable; other pages are still one tap away
-     via the footer. */
+@media (max-width: 767px) {
+  /* Hide secondary nav links on small mobile only */
   .nav > a:not(.nav-brand):not(.brand-lockup):not(.btn) {
     display: none;
+  }
+
+  h1 { font-size: 28px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 18px; }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 0 var(--space-4) !important;
+  }
+
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+
+  /* Collapse hero section buttons vertically */
+  [style*="display:flex;gap:var(--space-3);margin-top:var(--space-4);flex-wrap:wrap"] {
+    flex-direction: column !important;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Make contact form single column on small screens */
+  [style*="grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:start"] {
+    grid-template-columns: 1fr !important;
   }
 }
 
 @media (max-width: 480px) {
-  /* Reduce padding on mobile */
+  /* Even tighter padding on very small screens */
   main {
-    padding: 0 var(--space-4) !important;
+    padding: 0 var(--space-3) !important;
+  }
+
+  h1 { font-size: 22px; }
+  h2 { font-size: 18px; }
+
+  /* Stack footer items vertically */
+  footer [style*="display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-6)"] {
+    flex-direction: column !important;
+  }
+
+  /* Make price cards full width */
+  [style*="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6)"] {
+    grid-template-columns: 1fr !important;
   }
 }
 

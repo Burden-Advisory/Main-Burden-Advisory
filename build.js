@@ -43,24 +43,36 @@ function buildPage(pageConfig) {
   console.log(`✓ Built: public/${pageConfig.path}`);
 }
 
-// Copy static CSS into public/ (EJS build has no other way to pick these up)
-function copyCss() {
-  const srcDir = 'src/css';
-  const outDir = 'public/css';
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.readdirSync(srcDir)
+// Copy static assets into public/ (CSS, JS)
+function copyAssets() {
+  const srcCssDir = 'src/css';
+  const outCssDir = 'public/css';
+  fs.mkdirSync(outCssDir, { recursive: true });
+  fs.readdirSync(srcCssDir)
     .filter(f => f.endsWith('.css'))
     .forEach(f => {
-      fs.copyFileSync(path.join(srcDir, f), path.join(outDir, f));
+      fs.copyFileSync(path.join(srcCssDir, f), path.join(outCssDir, f));
       console.log(`✓ Copied: public/css/${f}`);
     });
+
+  const srcJsDir = 'src/js';
+  const outJsDir = 'public/js';
+  if (fs.existsSync(srcJsDir)) {
+    fs.mkdirSync(outJsDir, { recursive: true });
+    fs.readdirSync(srcJsDir)
+      .filter(f => f.endsWith('.js'))
+      .forEach(f => {
+        fs.copyFileSync(path.join(srcJsDir, f), path.join(outJsDir, f));
+        console.log(`✓ Copied: public/js/${f}`);
+      });
+  }
 }
 
 // Build all pages
 function buildAll() {
   console.log('🔨 Building Burden Advisory...\n');
 
-  copyCss();
+  copyAssets();
 
   PAGES.forEach(page => {
     try {

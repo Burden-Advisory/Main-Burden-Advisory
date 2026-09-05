@@ -16,18 +16,21 @@
       "title": "Services: Website Design & Ongoing Care | Burden Advisory",
       "description": "Two service lines. Build your site once, keep it running. Websites, Google Business Profile, booking forms. Then hosting, updates, and monitoring month to month.",
       "path": "services.html",
+      "ogImage": "/assets/images/og-services.jpg",
       "canonical": "https://burdenadvisory.com/services.html"
     },
     "about": {
       "title": "About Cameron Burden | Burden Advisory",
       "description": "Seven years implementing technology for professional firms. Now helping owner-operated businesses get found and get booked.",
       "path": "about.html",
+      "ogImage": "/assets/images/og-about.jpg",
       "canonical": "https://burdenadvisory.com/about.html"
     },
     "contact": {
       "title": "Get In Touch | Burden Advisory",
       "description": "Tell us what you're looking for. Quick call, no pressure, no sales pitch.",
       "path": "contact.html",
+      "ogImage": "/assets/images/og-contact.jpg",
       "canonical": "https://burdenadvisory.com/contact.html"
     }
   }
