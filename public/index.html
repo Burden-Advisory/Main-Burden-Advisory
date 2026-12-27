@@ -187,10 +187,13 @@ function plan(){
  const cw=A.w/4,ch=A.h/3,s2=Math.min(cw*.88/300,ch*.92/390);
  const lw=A.w/3,s3=Math.min(lw*.9/300,A.h*.6/390),dy=(A.h*.88-390*s3)/3,y0=A.y-A.h*.4+195*s3;
  const s4=Math.min(.92,A.w*.56/300,A.h*.62/390);
+ // keep the opening pile to the right of the headline (desktop)
+ const L=m?0:caps[0].offsetLeft+caps[0].offsetWidth+24+190*s0;
+ const R=Math.max(L+80,W-70),px=q=>m?A.x+q*A.w*.54:(L+R)/2+q*(R-L)/2;
  lanePos=[0,1,2].map(k=>[A.x+(k-1)*lw,A.y-A.h*.4-(m?14:20),lw-8]);
  K=docs.map((_,i)=>{const q=mess[i],r=(i/4|0),c=i%4;return[
-  [A.x+q[0]*A.w*.54,A.y+q[1]*A.h*.52,q[2],q[3],q[4],s0*q[5],0],
-  i==F?[A.x,A.y,-3,0,0,s1,0]:[m?A.x+q[0]*A.w*.72:Math.max(A.x-A.w*.36,A.x+q[0]*A.w*.72),A.y+q[1]*A.h*.74,q[2]*1.5,q[3],q[4],s0*q[5]*.9,0],
+  [px(q[0]),A.y+q[1]*A.h*.52,q[2],q[3],q[4],s0*q[5],0],
+  i==F?[A.x,A.y,-3,0,0,s1,0]:[m?A.x+q[0]*A.w*.72:Math.max(L,A.x+q[0]*A.w*.72),A.y+q[1]*A.h*.74,q[2]*1.5,q[3],q[4],s0*q[5]*.9,0],
   [A.x+(c-1.5)*cw,A.y+(r-1)*ch,0,0,0,s2,0],
   [A.x+(i%3-1)*lw,y0+(i/3|0)*dy,0,0,0,s3,0],
   [A.x,A.y+A.h*.13,-36,56,0,s4,i*(m?13:20)]]});
