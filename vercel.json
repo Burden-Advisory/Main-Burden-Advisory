@@ -1,17 +1,44 @@
 {
-  "version": 2,
-  "buildCommand": "npm run build",
+  "buildCommand": "",
+  "framework": null,
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "routes": [
+  "redirects": [
     {
-      "src": "^/(?!.*\\.)",
-      "dest": "/$1.html"
+      "source": "/services",
+      "destination": "/",
+      "permanent": false
     },
     {
-      "src": ".*",
-      "dest": "$0"
+      "source": "/approach",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/who",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/insights",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/checklist",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

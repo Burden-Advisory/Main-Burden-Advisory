@@ -5,6 +5,7 @@ yarn.lock
 
 # Build artifacts
 public/**/*.html
+!public/index.html
 public/js/
 public/css/
 
