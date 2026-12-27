@@ -139,7 +139,7 @@ details p{max-width:66ch;padding-bottom:26px;color:var(--soft)}
 #talk h2{font-size:clamp(42px,8vw,112px);max-width:11ch}
 #talk .r{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;margin-top:40px}#talk .r p{font-size:20px;max-width:44ch}
 #talk .btn{background:var(--char);color:var(--bone);min-height:60px;padding:0 34px;font-size:19px}#talk .btn:hover{background:#2c3236}#talk .btn{border:0;cursor:pointer}
-#contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:680px;margin-top:40px}#contact .w{grid-column:1/-1}.book{margin:40px 0 20px;font-size:18px}.book .btn{display:inline-flex;margin-right:12px}
+#contact[hidden]{display:none}#contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:680px;margin-top:40px}#contact .w{grid-column:1/-1}.book{margin:40px 0 20px;font-size:18px}.book .btn{display:inline-flex;margin-right:12px}
 #contact label{display:grid;gap:6px;font-weight:600;font-size:15px}
 #contact input,#contact textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #6d6a63;border-radius:2px;background:#fff;color:#101315;font:400 17px Inter,system-ui,sans-serif}
 #contact textarea{resize:vertical}#status{margin:12px 0 0;font-weight:600}#status:empty{display:none}.fine{font-size:15px;margin:0}
@@ -147,7 +147,16 @@ details p{max-width:66ch;padding-bottom:26px;color:var(--soft)}
 footer{background:var(--char);color:var(--soft);padding-block:34px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:10px 32px}footer span:first-child{margin-right:auto}
 </style>
 <section id="talk"><div class="in"><h2>Which process would you fix first?</h2><p class="book"><a class="btn" id="cta" href="https://calendly.com/cameron-burdenadvisory/30min" target="_blank" rel="noopener">Book 30 minutes</a></p>
-<p class="fine">Or <button type="button" id="mail">email me</button>. Please leave out client information. <span id="addr" aria-live="polite"></span></p></div></div></section>
+<p class="fine">Or <button type="button" id="mail">email me</button>. Please leave out client information. <span id="addr" aria-live="polite"></span></p>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact" hidden>
+<input type="hidden" name="form-name" value="contact">
+<p class="hp" hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label class="w">Firm (optional)<input name="firm" autocomplete="organization"></label>
+<label class="w">Which process is causing trouble?<textarea name="message" rows="4" required></textarea></label>
+<div class="w"><button class="btn" type="submit">Send message</button><p id="status" role="status"></p></div>
+</form></div></div></section>
 </main>
 <footer><div class="in"><span>© 2026 Burden Enterprises, LLC, doing business as Burden Advisory</span><span>Columbia, Maryland</span></div></footer>
 
@@ -219,6 +228,10 @@ $('reel').innerHTML=[['Accounting firms','Chasing clients for the same missing d
 const go=d=>$('reel').scrollBy({left:d*$('reel').firstChild.offsetWidth,behavior:still.matches?'auto':'smooth'});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('reel').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
 /* ---------- email, assembled only on click ---------- */
+if(!$('contact').hasAttribute('data-netlify'))$('contact').hidden=false;
+$('contact').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('[type=submit]'),m=$('status');b.disabled=true;m.textContent='Sending\u2026';
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.reset();m.textContent='Message sent. I\u2019ll reply within two days.'}
+catch{m.textContent='That didn\u2019t send. Please use the email link above.'}b.disabled=false};
 $('mail').onclick=()=>{const a=['cameron',['burdenadvisory','com'].join('.')].join(String.fromCharCode(64));$('addr').textContent=a;location.href='mail'+'to:'+a};
 }</script>
 </body></html>
