@@ -143,11 +143,11 @@ details p{max-width:66ch;padding-bottom:26px;color:var(--soft)}
 #contact label{display:grid;gap:6px;font-weight:600;font-size:15px}
 #contact input,#contact textarea{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid #6d6a63;border-radius:2px;background:#fff;color:#101315;font:400 17px Inter,system-ui,sans-serif}
 #contact textarea{resize:vertical}#status{margin:12px 0 0;font-weight:600}#status:empty{display:none}.fine{font-size:15px;margin:0}
-@media(max-width:620px){#contact{grid-template-columns:minmax(0,1fr)}}#mail{background:none;border:0;padding:0;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}#addr{display:block;font-weight:600;user-select:all}
+@media(max-width:620px){#contact{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--char);color:var(--soft);padding-block:34px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:10px 32px}footer span:first-child{margin-right:auto}
 </style>
 <section id="talk"><div class="in"><h2>Which process would you fix first?</h2><p class="book"><a class="btn" id="cta" href="https://calendly.com/cameron-burdenadvisory/30min" target="_blank" rel="noopener">Book 30 minutes</a></p>
-<p class="fine">Or <button type="button" id="mail">email me</button>. Please leave out client information. <span id="addr" aria-live="polite"></span></p>
+<p class="fine">Or send a note below. Please leave out client information.</p>
 <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact" hidden>
 <input type="hidden" name="form-name" value="contact">
 <p class="hp" hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -230,11 +230,11 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(b)show([...$('pick')
 $('reel').innerHTML=[['Accounting firms','Chasing clients for the same missing documents, every season.','Client uploads and emails','A list of what’s missing and a reminder','The preparer reviews and sends','#ece8df','#101315'],['Engineering and architecture','Keeping submittal and RFI logs current across live projects.','Submittals, RFIs and transmittals','Log entries and a routing suggestion','The project manager confirms','#23282c','#ece8df'],['Insurance agencies','Rebuilding the same comparison before each renewal.','Expiring policy and new quotes','A side-by-side of what changed','A licensed agent checks and advises','#b39a62','#101315'],['Wealth advisers','Turning client meetings into notes, tasks and follow-up.','Meeting notes and agenda','A summary and follow-up list','The adviser edits and approves','#181c1f','#ece8df']].map(f=>`<article class="firm" style="--c:${f[5]};--k:${f[6]}"><h3>${f[0]}</h3><p class="q">${f[1]}</p><dl><dt>Comes in</dt><dd>${f[2]}</dd><dt>AI drafts</dt><dd>${f[3]}</dd><dt>A person checks</dt><dd>${f[4]}</dd></dl></article>`).join('');
 const go=d=>$('reel').scrollBy({left:d*$('reel').firstChild.offsetWidth,behavior:still.matches?'auto':'smooth'});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('reel').onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(e.key=='ArrowRight'?1:-1)}};
-/* ---------- email, assembled only on click ---------- */
+/* contact form */
 if(!$('contact').hasAttribute('data-netlify'))$('contact').hidden=false;
 $('contact').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('[type=submit]'),m=$('status');b.disabled=true;m.textContent='Sending\u2026';
 try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;f.reset();m.textContent='Message sent. I\u2019ll reply within two days.'}
-catch{m.textContent='That didn\u2019t send. Please use the email link above.'}b.disabled=false};
-$('mail').onclick=()=>{const a=['cameron',['burdenadvisory','com'].join('.')].join(String.fromCharCode(64));$('addr').textContent=a;location.href='mail'+'to:'+a};
+catch{m.textContent='That didn\u2019t send. Please try again, or book a time above.'}b.disabled=false};
+
 }</script>
 </body></html>
