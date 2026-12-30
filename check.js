@@ -9,7 +9,7 @@ for (const f of pages) {
   if ((h.match(/<h1[\s>]/g) || []).length !== 1) bad.push(`${f}: needs exactly one h1`);
   for (const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:)/.test(u)) continue;
-    const [file, hash] = u.split('#'), target = file || f;
+    const [file, hash] = u.split('#'), target = file.replace(/^\//,'') || (file ? 'index.html' : f);
     if (!fs.existsSync(`${dir}/${target}`)) bad.push(`${f}: broken link ${u}`);
     else if (hash && !fs.readFileSync(`${dir}/${target}`,'utf8').includes(`id="${hash}"`)) bad.push(`${f}: missing anchor ${u}`);
   }

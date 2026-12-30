@@ -1,3 +1,10 @@
+@font-face{font-family:'EB Garamond';font-weight:400;font-display:swap;src:url(../fonts/eb-garamond-400.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:500;font-display:swap;src:url(../fonts/eb-garamond-500.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:600;font-display:swap;src:url(../fonts/eb-garamond-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(../fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(../fonts/inter-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(../fonts/inter-600.woff2) format('woff2')}
+@font-face{font-family:'Reenie Beanie';font-weight:400;font-display:swap;src:url(../fonts/reenie-beanie-400.woff2) format('woff2')}
 
 /* Idea: the carbon-copy form. White = what came in, yellow = AI draft, pink = checked by a person. */
 :root{color-scheme:dark;--brass:#b39a62;--bone:#ece8df;--char:#101315;--panel:#181c1f;--slate:#8d949b;--bg:#101315;--ink:#ece8df;--soft:#a9adb1;--rule:#30353a}
@@ -145,3 +152,6 @@ footer .cols b{display:block;color:var(--ink);font:600 20px "EB Garamond",Georgi
 footer nav{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 32px;align-content:start}
 footer .legal{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-top:20px}
 @media(max-width:700px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+
+.prose{max-width:70ch}.prose h2{font-size:clamp(24px,2.6vw,32px);margin:36px 0 10px}.prose p{color:var(--soft)}
+#talk .fine a{font-weight:600}

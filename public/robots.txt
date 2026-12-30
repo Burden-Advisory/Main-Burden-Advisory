@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://burdenadvisory.com/sitemap.xml
+Sitemap: https://www.burdenadvisory.com/sitemap.xml

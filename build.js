@@ -1,6 +1,6 @@
 // Builds public/*.html from src/pages (and src/insights). No dependencies: `npm run build`.
 const fs = require('fs'), path = require('path');
-const SITE = 'https://burdenadvisory.com';
+const SITE = 'https://www.burdenadvisory.com';
 const NAV = [['index.html','Home'],['services.html','Services'],['industries.html','Industries'],['about.html','About'],['insights.html','Insights'],['contact.html','Contact']];
 const VALUE = 'We help small businesses modernize their Microsoft technology environment, streamline operations through automation and adopt AI responsibly.';
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -33,7 +33,7 @@ function layout(file, p) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
-<link rel="canonical" href="${url}">
+${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="#101315">
 <meta property="og:type" content="${p.date?'article':'website'}">
 <meta property="og:site_name" content="Burden Advisory">
@@ -44,7 +44,7 @@ function layout(file, p) {
 <meta property="og:image:alt" content="Burden Advisory, Technology and AI Consulting. Better technology. Smarter operations.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Reenie+Beanie&display=swap">
+<link rel="preload" href="assets/fonts/eb-garamond-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">${JSON.stringify(org)}</script>
 <script>document.documentElement.className='js'</script>
@@ -57,7 +57,7 @@ function layout(file, p) {
 <main id="main">
 ${p.body}</main>
 <footer><div class="in"><div class="cols"><div><b>Burden Advisory &middot; Technology &amp; AI Consulting</b><p>${VALUE}</p></div><nav aria-label="Footer">${links}</nav></div>
-<div class="legal"><span>&copy; 2026 Burden Enterprises, LLC, doing business as Burden Advisory</span><span>Columbia, Maryland</span></div></div></footer>
+<div class="legal"><span>&copy; 2026 Burden Enterprises, LLC, doing business as Burden Advisory</span><span><a href="privacy.html">Privacy</a> &middot; Columbia, Maryland</span></div></div></footer>
 ${['nav', ...(p.scripts||[])].map(s=>`<script src="assets/js/${s}.js"></script>`).join('\n')}
 </body></html>
 `;
@@ -79,10 +79,14 @@ const list = articles.length
   : '<p class="notice">No articles are published yet. These are the topics planned.</p>';
 pages['insights.html'].body = pages['insights.html'].body.replace('<!--ARTICLES-->', list);
 
-for (const [file, p] of Object.entries(pages)) fs.writeFileSync(path.join('public', file), layout(file, p));
+for (const [file, p] of Object.entries(pages)) {
+  let html = layout(file, p);
+  if (file === '404.html') html = html.replace(/(href|src)="(?!https?:|#|\/)/g, '$1="/');
+  fs.writeFileSync(path.join('public', file), html);
+}
 fs.writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(pages).map(f=>`  <url><loc>${SITE}/${f==='index.html'?'':f}</loc></url>`).join('\n')}
+${Object.keys(pages).filter(f=>!pages[f].noindex).map(f=>`  <url><loc>${SITE}/${f==='index.html'?'':f}</loc></url>`).join('\n')}
 </urlset>
 `);
 console.log(`Built ${Object.keys(pages).length} pages`);
