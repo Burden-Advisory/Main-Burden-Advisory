@@ -6,39 +6,19 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/services",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/approach",
-      "destination": "/",
-      "permanent": false
+      "destination": "/#how",
+      "permanent": true
     },
     {
       "source": "/who",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/about",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/insights",
-      "destination": "/",
-      "permanent": false
+      "destination": "/industries",
+      "permanent": true
     },
     {
       "source": "/checklist",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/contact",
-      "destination": "/",
-      "permanent": false
+      "destination": "/insights",
+      "permanent": true
     }
   ]
 }

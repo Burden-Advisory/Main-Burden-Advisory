@@ -1,27 +1,6 @@
-# Dependencies
 node_modules/
-package-lock.json
-yarn.lock
-
-# Build artifacts
-public/**/*.html
-!public/index.html
-public/js/
-public/css/
-
-# IDE
 .DS_Store
 .env
 .env.local
 *.swp
 *.swo
-
-# Design system (design-time only)
-.image-slots.state.json
-.thumbnail
-image-slot.js
-support.js
-_ds/
-
-# Old format (being migrated)
-*.dc.html

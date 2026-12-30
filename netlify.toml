@@ -3,36 +3,16 @@
   command = ""
 
 [[redirects]]
-  from = "/services"
-  to = "/"
-  status = 302
-
-[[redirects]]
   from = "/approach"
-  to = "/"
-  status = 302
+  to = "/#how"
+  status = 301
 
 [[redirects]]
   from = "/who"
-  to = "/"
-  status = 302
-
-[[redirects]]
-  from = "/about"
-  to = "/"
-  status = 302
-
-[[redirects]]
-  from = "/insights"
-  to = "/"
-  status = 302
+  to = "/industries.html"
+  status = 301
 
 [[redirects]]
   from = "/checklist"
-  to = "/"
-  status = 302
-
-[[redirects]]
-  from = "/contact"
-  to = "/"
-  status = 302
+  to = "/insights.html"
+  status = 301
