@@ -1,21 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
-  publish = "public"
+  publish = "holding-page"
   command = ""
-
-[[redirects]]
-  from = "/approach"
-  to = "/#how"
-  status = 301
-
-[[redirects]]
-  from = "/who"
-  to = "/industries.html"
-  status = 301
-
-[[redirects]]
-  from = "/checklist"
-  to = "/insights.html"
-  status = 301
 
 [[headers]]
   for = "/*"
